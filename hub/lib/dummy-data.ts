@@ -12,18 +12,18 @@ export const DUMMY_STAFF: Staff[] = [
   { id: "ST-005", name: "見本 退職者", nameKana: "ミホン タイショクシャ", email: "former@example.com", role: "staff", apps: [], realEstateAgentNumber: "", active: false, sortOrder: 9, createdAt: T, updatedAt: T },
 ];
 
-/** 会社情報：正式な値は未確認のため【要確認】（sources/会社情報/会社情報.md） */
+/** 会社情報：sources/会社情報/会社情報.md の正式な値（2026-12-21 確認）。未確認は【要確認】 */
 export const DUMMY_COMPANY: Company = {
   name: "株式会社KAERO",
   nameKana: "カブシキガイシャカエロ",
-  representative: "【要確認】",
+  representative: "長田 憲児",
   postalCode: "",
-  address: "【要確認】",
-  tel: "【要確認】",
+  address: "神奈川県川崎市幸区大宮町14-5 尊昌ビル6F",
+  tel: "044-589-5708",
   fax: "",
   email: "",
   website: "https://kaero-08.com/",
-  license: "【要確認】",
+  license: "神奈川県知事(1)第31916号",
   managementRegistration: "【要確認】",
   association: "【要確認】",
   invoiceNumber: "【要確認】",

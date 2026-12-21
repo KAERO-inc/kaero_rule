@@ -122,3 +122,22 @@ describe("入力の読み取り", () => {
     expect(readStaff(fd({ name: "a", email: "bad" })).errors.email).toBeTruthy();
   });
 });
+
+import { csvCell, customersCsv } from "@/lib/csv";
+import { canExport } from "@/lib/permissions";
+import { DUMMY_CUSTOMERS, DUMMY_STAFF } from "@/lib/dummy-data";
+
+describe("顧客の書き出し（ルールブック 10-5）", () => {
+  it("書き出しは責任者以上", () => {
+    expect(canExport({ role: "staff" })).toBe(false);
+    expect(canExport({ role: "manager" })).toBe(true);
+    expect(canExport({ role: "admin" })).toBe(true);
+  });
+  it("Excel向けにBOM付き、カンマ・改行・数式を安全にする", () => {
+    expect(csvCell('a,"b"')).toBe('"a,""b"""');
+    expect(csvCell("=SUM(A1)")).toBe("'=SUM(A1)");
+    const csv = customersCsv(DUMMY_CUSTOMERS, DUMMY_STAFF);
+    expect(csv.startsWith("\uFEFF顧客ID,")).toBe(true);
+    expect(csv).toContain("CU-000001,個人,見本 一郎");
+  });
+});

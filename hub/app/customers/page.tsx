@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { requireStaff } from "@/lib/auth";
+import { canExport } from "@/lib/permissions";
 import { formatDate, formatPhone } from "@/lib/format";
 import { customerKana, customerName, staffName } from "@/lib/names";
 import { normalizeKana, normalizePhone, wardOf, WARDS } from "@/lib/normalize";
@@ -8,7 +9,7 @@ import { getRepository } from "@/lib/repo";
 
 export default async function CustomersPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
-  await requireStaff("/customers");
+  const me = await requireStaff("/customers");
   const repo = getRepository();
   const [customers, staff] = await Promise.all([repo.listCustomers(), repo.listStaff()]);
   const q = (sp.q ?? "").trim();
@@ -34,9 +35,16 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
     <main>
       <div className="spread">
         <h1>顧客</h1>
-        <Link className="btn btn-primary" href="/customers/new">
-          顧客を登録する
-        </Link>
+        <div className="row">
+          {canExport(me) && (
+            <a className="btn" href="/customers/export">
+              CSVで書き出す
+            </a>
+          )}
+          <Link className="btn btn-primary" href="/customers/new">
+            顧客を登録する
+          </Link>
+        </div>
       </div>
       <form className="filters" method="get">
         <div className="field">

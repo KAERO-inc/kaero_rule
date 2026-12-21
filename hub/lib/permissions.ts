@@ -24,6 +24,8 @@ export const canManageStaff = (s: Pick<Staff, "role"> | null | undefined) => has
 export const canEditCompany = (s: Pick<Staff, "role"> | null | undefined) => hasRole(s, "admin");
 /** 操作の記録を見てよいか */
 export const canViewAudit = (s: Pick<Staff, "role"> | null | undefined) => hasRole(s, "manager");
+/** 顧客情報を書き出してよいか（責任者以上：2026-12-21 決定） */
+export const canExport = (s: Pick<Staff, "role"> | null | undefined) => hasRole(s, "manager");
 /** 顧客の統合・ID対応の解除をしてよいか */
 export const canMerge = (s: Pick<Staff, "role"> | null | undefined) => hasRole(s, "manager");
 

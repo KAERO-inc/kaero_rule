@@ -148,12 +148,14 @@ create table if not exists common_company (
   updated_by text
 );
 comment on table common_company is '会社情報（共通）：正本。値は sources/会社情報/会社情報.md で確認できたものだけを入れる';
+-- 代表者・所在地・電話・免許番号は 2026-12-21 に正式と確認（sources/会社情報/会社情報.md）
 
 insert into common_company (id, name, name_kana, business, area, website,
   representative, address, tel, license, management_registration, association, invoice_number, hours, holidays)
 values (1, '株式会社KAERO', 'カブシキガイシャカエロ', '不動産：売買仲介・買取再販・賃貸・管理',
   '川崎区、幸区、中原区、鶴見区、神奈川区、西区、中区', 'https://kaero-08.com/',
-  '【要確認】', '【要確認】', '【要確認】', '【要確認】', '【要確認】', '【要確認】', '【要確認】', '【要確認】', '【要確認】')
+  '長田 憲児', '神奈川県川崎市幸区大宮町14-5 尊昌ビル6F', '044-589-5708', '神奈川県知事(1)第31916号',
+  '【要確認】', '【要確認】', '【要確認】', '【要確認】', '【要確認】')
 on conflict (id) do nothing;
 
 commit;
