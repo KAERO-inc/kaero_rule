@@ -1,0 +1,63 @@
+/*
+ * 株式会社KAERO 共通デザイントークン（色・文字・形）
+ * 正本：kaero_rule/design/tokens.css　使い方：design/DESIGN.md　ルール：rulebook/11_デザインの標準.md
+ * 値を変えるときは DESIGN.md と 99_改訂履歴.md も直す。
+ * 各システムへの取り込みは担当者の判断（このファイルをコピーして globals.css の先頭で読む）。
+ */
+:root {
+  /* 主色：会社HPのロゴの濃紺（2026-12-21 決定） */
+  --kaero-primary: #162a4b;
+  --kaero-primary-hover: #0f1f39;
+  --kaero-primary-soft: #e6ebf3;
+  --kaero-primary-border: #b9c4d6;
+  --kaero-on-primary: #ffffff;
+
+  /* 補助色：賃貸系の目印・リンク */
+  --kaero-secondary: #1d5fa8;
+  --kaero-secondary-soft: #e8f0fa;
+  --kaero-link: #1d5fa8;
+
+  /* アクセント：強調だけに使う（ボタンの地色にしない） */
+  --kaero-accent: #fcd975;
+  --kaero-accent-soft: #fff6d6;
+
+  /* 背景・面・文字・線 */
+  --kaero-bg: #f5f6f8;
+  --kaero-surface: #ffffff;
+  --kaero-surface-sub: #eef1f5; /* 表の見出し・区切り */
+  --kaero-text: #1f2933;
+  --kaero-text-sub: #5b636e;
+  --kaero-border: #d8dce2;
+  --kaero-border-strong: #b8bfc9;
+
+  /* 状態の色（文字／背景の組で使う。色だけで意味を伝えない） */
+  --kaero-danger: #c62828;      /* 要対応・エラー・未入金・期限切れ */
+  --kaero-danger-bg: #fdecea;
+  --kaero-warning: #9a4a00;     /* 注意・1か月以内 */
+  --kaero-warning-bg: #ffe7cc;
+  --kaero-pending: #7a5a00;     /* 確認待ち・【要確認】 */
+  --kaero-pending-bg: #fff8d6;
+  --kaero-success: #2e7d32;     /* 完了・消込済み */
+  --kaero-success-bg: #e9f5ea;
+  --kaero-neutral: #5b636e;     /* 対象外・請求なし */
+  --kaero-neutral-bg: #eef0f3;
+
+  /* 文字 */
+  --kaero-font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  --kaero-font-size: 16px;
+  --kaero-font-size-sm: 14px;
+  --kaero-font-size-lg: 18px;
+  --kaero-font-size-xl: 22px;
+  --kaero-line-height: 1.7;
+
+  /* 形 */
+  --kaero-radius: 8px;
+  --kaero-radius-sm: 6px;
+  --kaero-gap: 16px;
+  --kaero-gap-sm: 8px;
+  --kaero-gap-lg: 24px;
+  --kaero-shadow: 0 1px 2px rgba(22, 42, 75, 0.08);
+  --kaero-focus: 0 0 0 3px rgba(29, 95, 168, 0.35);
+  --kaero-header-height: 56px;
+  --kaero-content-width: 1200px;
+}
